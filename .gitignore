@@ -1,0 +1,16 @@
+# .NET 构建产物
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# 其它
+*.log
