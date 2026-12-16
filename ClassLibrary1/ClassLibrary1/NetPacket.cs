@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace GameNetWork
 {
@@ -15,6 +15,12 @@ namespace GameNetWork
         Ping = 9001,            // 心跳请求
         Pong = 9002,            // 心跳响应
         Disconnect = 9003,      // 主动断开通知
+
+        /* ----- 时间同步 9500-9599：同样是系统级，必须立即回应，不能进队列 ----- */
+        TimeSimpleReq = 9501,   // 简单时间访问：客户端连发5个，服务器算完平均间隔回一个包
+        TimeSimpleRes = 9502,   // 简单时间响应：[8]服务器当前时间 + [8]相邻包平均间隔
+        TimePreciseReq = 9503,  // 复杂精准访问：[8]客户端T1
+        TimePreciseRes = 9504,  // 精准访问响应：[8]服务器T2 + [8]服务器T3
 
         /* ===== 账号模块 1000-1999：低频，走 80ms 队列 ===== */
         LoginReq = 1001,        // 登录请求
