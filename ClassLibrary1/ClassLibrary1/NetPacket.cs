@@ -29,7 +29,12 @@ namespace GameNetWork
         RegisterRes = 1004,     // 注册响应
         LogoutReq = 1005,       // 注销请求
         LogoutRes = 1006,       // 注销响应
-
+        CreatRoomReq =1007,        //创建房间请求
+        CreatRoomRes = 1008,        //创建房间响应
+        ExitRoomReq =1009,          //退出房间请求
+        ExitRoomRes = 1010,          //退出房间响应
+        EnterRoomReq=1011,               //进入房间请求
+        EnterRoomRes=1012,               //进入房间响应
         /* ===== 战斗模块 2000-2099：实时交互，走 20ms 队列 ===== */
         MoveReq = 2001,         // 移动位置请求
         MoveRes = 2002,         // 移动结果响应
@@ -37,7 +42,8 @@ namespace GameNetWork
         AttackRes = 2004,       // 攻击结果响应
         SkillReq = 2005,        // 技能释放请求
         SkillRes = 2006,        // 技能释放结果响应
-
+        EnterGameReq = 2090,   // 角色进入游戏：服务器创建 CharacterState
+        EnterGameRes = 2091,    //创建完成响应
         /* ===== 战斗同步 2100-2199：广播用，走 40ms 队列 ===== */
         SyncPos = 2101,         // 同步坐标
         SyncHP = 2102,          // 同步血量

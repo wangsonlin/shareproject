@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace GameNetWork
 {
-    public static class PacketHelper
+    public static class PacketHelper/*网络包模块:关于网络包的发送,接收处理,发送包含打包处理*/
     {
         public static async Task SendPacketAsync(NetworkStream stream, Opcode opcode, byte[] bytebody)//发送包异步模式
         {
