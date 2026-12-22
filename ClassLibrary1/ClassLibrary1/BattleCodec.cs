@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -30,25 +30,27 @@ namespace GameNetWork
     public  class BattleSyncCodec/*战斗广播请求(服务器->客户端)*/
     {
         public const int PosSize = 13;
-        public static byte[] PackSyncPos(float x, float y, bool facingRight,int clientid)/*位置打包*/
+        /* entityId 是房间内唯一的实体号(角色和怪物共用一套号)，
+           不能用 clientId —— 怪物没有 clientId，而且两边都从 1 开始会撞号。 */
+        public static byte[] PackSyncPos(float x, float y, bool facingRight,int entityId)/*位置打包*/
         {
             byte[] b = new byte[PosSize];
             
             BitConverter.TryWriteBytes(new Span<byte>(b, 0, 4), x);
             BitConverter.TryWriteBytes(new Span<byte>(b, 4, 4), y);
             b[8] = facingRight ? (byte)1 : (byte)0;/*布尔类型传输用0和1代表*/
-            BitConverter.TryWriteBytes(new Span<byte>(b, 9, 4), clientid);
+            BitConverter.TryWriteBytes(new Span<byte>(b, 9, 4), entityId);
             return b;
         }
 
-        public static bool UnPackSyncPos(byte[] body,out float x, out float y, out bool facingRight,out int clientid)/*位置解包*/
+        public static bool UnPackSyncPos(byte[] body,out float x, out float y, out bool facingRight,out int entityId)/*位置解包*/
         {
-            x = 0; y = 0; facingRight = true;clientid = -1;
+            x = 0; y = 0; facingRight = true;entityId = -1;
             if (body == null || body.Length < PosSize) return false;
             x = BitConverter.ToSingle(body, 0);
             y = BitConverter.ToSingle(body, 4);
             facingRight = body[8] != 0;
-            clientid = BitConverter.ToInt32(body,9);
+            entityId = BitConverter.ToInt32(body,9);
             return true;
         }
     }
